@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gatekeeper's Guide — Psychedelic Concierge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #050510;
+    --bg-card: rgba(14, 14, 28, 0.92);
+    --gold: #d4a853;
+    --gold-dim: #a8853d;
+    --gold-glow: rgba(212, 168, 83, 0.15);
+    --purple-light: #c49fef;
+    --purple-mid: #7c5cbf;
+    --purple-dark: #3d2862;
+    --text: #e8e4dc;
+    --text-dim: #9a9488;
+    --border: rgba(212, 168, 83, 0.2);
+    --border-hover: rgba(212, 168, 83, 0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    background-image:
+      /* Layer 1 — large nebula clouds */
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(45,20,80,0.5) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 75% 65%, rgba(20,50,90,0.4) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 70% at 50% 15%, rgba(60,15,80,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 40% at 85% 20%, rgba(30,60,80,0.35) 0%, transparent 55%),
+      radial-gradient(ellipse 45% 55% at 10% 80%, rgba(50,20,70,0.3) 0%, transparent 60%),
+      /* Layer 2 — subtle galactic dust / deep space gradient */
+      linear-gradient(160deg, rgba(15,10,35,1) 0%, rgba(5,5,16,0.95) 40%, rgba(8,12,25,0.98) 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ——— Space background: nebulae + multi-layer starfield + botanical elements ——— */
+  .starscape {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* Nebula layers — reduced purple/blue intensity */
+  .starscape::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(45,20,80,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 75% 65%, rgba(20,50,90,0.12) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 70% at 50% 15%, rgba(60,15,80,0.10) 0%, transparent 60%);
+    animation: nebulaDrift 120s linear infinite;
+  }
+  @keyframes nebulaDrift {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  /* ——— Botanical elements: images on the sides ——— */
+  .starscape .botanical {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .starscape .vine-left,
+  .starscape .vine-right {
+    position: absolute;
+    top: 0;
+    width: 120px;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.35;
+    filter: brightness(0.4) contrast(1.2);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .starscape .vine-left {
+    left: 0;
+  }
+
+  .starscape .vine-right {
+    right: 0;
+  }
+
+  /* ——— Shooting star base style ——— */
+  .starscape .shooting-star {
+    position: absolute;
+    width: 80px;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.3) 60%, transparent);
+    box-shadow: 0 0 4px rgba(255,255,255,0.15);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+  }
+  /* Class .shoot animates all shooting stars identically — position is set per instance */
+  @keyframes shoot {
+    0% {
+      opacity: 0;
+    }
+    3% {
+      opacity: 1;
+    }
+    12% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  /* Position 1 — upper left area */
+  .starscape .shooting-star:nth-child(1) {
+    top: 15%;
+    left: 10%;
+    transform: rotate(-35deg);
+    animation: shoot 12s ease-out infinite;
+    animation-delay: 5s;
+  }
+  /* Position 2 — mid-right area */
+  .starscape .shooting-star:nth-child(2) {
+    top: 42%;
+    left: 72%;
+    transform: rotate(-40deg);
+    animation: shoot 14s ease-out infinite;
+    animation-delay: 18s;
+  }
+  /* Position 3 — lower-left area */
+  .starscape .shooting-star:nth-child(3) {
+    top: 68%;
+    left: 5%;
+    transform: rotate(-30deg);
+    animation: shoot 11s ease-out infinite;
+    animation-delay: 28s;
+  }
+  /* Position 4 — mid-upper area */
+  .starscape .shooting-star:nth-child(4) {
+    top: 28%;
+    left: 82%;
+    transform: rotate(-45deg);
+    animation: shoot 13s ease-out infinite;
+    animation-delay: 38s;
+  }
+  /* Position 5 — lower-right area */
+  .starscape .shooting-star:nth-child(5) {
+    top: 55%;
+    left: 55%;
+    transform: rotate(-38deg);
+    animation: shoot 15s ease-out infinite;
+    animation-delay: 52s;
+  }
+
+  /* Layer A — dense field: tiny distant stars */
+  .starscape .layer-dense {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(0.5px 0.5px at 2% 5%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 8% 12%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 14% 3%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 19% 22%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 24% 31%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 31% 7%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 36% 44%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 42% 18%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 48% 53%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 54% 9%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 59% 37%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 64% 61%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 71% 14%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 76% 42%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 82% 67%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 88% 21%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 94% 56%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 3% 48%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 11% 63%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 17% 77%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 23% 86%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 29% 92%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 35% 58%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 41% 81%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 47% 95%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 53% 26%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 57% 73%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 63% 87%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 69% 34%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 75% 79%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 81% 47%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 87% 83%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 93% 11%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 6% 89%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 13% 41%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 26% 68%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 32% 15%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 38% 52%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 44% 6%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 51% 41%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 56% 78%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 62% 24%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 68% 8%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 74% 55%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 80% 38%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 86% 71%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 92% 44%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 96% 76%, #e8e4dc, transparent),
+      radial-gradient(0.5px 0.5px at 97% 29%, #e8e4dc, transparent);
+  }
+
+  /* Layer B — medium stars */
+  .starscape .layer-medium {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(1px 1px at 5% 18%, #c49fef, transparent),
+      radial-gradient(1px 1px at 12% 35%, #c49fef, transparent),
+      radial-gradient(1px 1px at 20% 8%, #c49fef, transparent),
+      radial-gradient(1px 1px at 28% 52%, #c49fef, transparent),
+      radial-gradient(1px 1px at 33% 19%, #c49fef, transparent),
+      radial-gradient(1px 1px at 40% 62%, #c49fef, transparent),
+      radial-gradient(1px 1px at 45% 28%, #c49fef, transparent),
+      radial-gradient(1px 1px at 52% 74%, #c49fef, transparent),
+      radial-gradient(1px 1px at 58% 11%, #c49fef, transparent),
+      radial-gradient(1px 1px at 65% 46%, #c49fef, transparent),
+      radial-gradient(1px 1px at 72% 82%, #c49fef, transparent),
+      radial-gradient(1px 1px at 78% 25%, #c49fef, transparent),
+      radial-gradient(1px 1px at 84% 59%, #c49fef, transparent),
+      radial-gradient(1px 1px at 90% 13%, #c49fef, transparent),
+      radial-gradient(1px 1px at 95% 71%, #c49fef, transparent),
+      radial-gradient(1px 1px at 7% 84%, #c49fef, transparent),
+      radial-gradient(1px 1px at 15% 67%, #c49fef, transparent),
+      radial-gradient(1px 1px at 37% 88%, #c49fef, transparent),
+      radial-gradient(1px 1px at 43% 45%, #c49fef, transparent),
+      radial-gradient(1px 1px at 50% 93%, #c49fef, transparent),
+      radial-gradient(1px 1px at 60% 55%, #c49fef, transparent),
+      radial-gradient(1px 1px at 67% 7%, #c49fef, transparent),
+      radial-gradient(1px 1px at 76% 96%, #c49fef, transparent),
+      radial-gradient(1px 1px at 83% 39%, #c49fef, transparent),
+      radial-gradient(1px 1px at 91% 85%, #c49fef, transparent);
+    animation: pulseB 8s ease-in-out infinite;
+  }
+  @keyframes pulseB {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* Layer C — bright / gold stars */
+  .starscape .layer-bright {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(1.5px 1.5px at 8% 24%, var(--gold), transparent),
+      radial-gradient(2px 2px at 22% 61%, var(--gold), transparent),
+      radial-gradient(1.8px 1.8px at 35% 42%, var(--gold), transparent),
+      radial-gradient(1.5px 1.5px at 48% 15%, var(--gold), transparent),
+      radial-gradient(2.2px 2.2px at 62% 78%, var(--gold), transparent),
+      radial-gradient(1.8px 1.8px at 75% 33%, var(--gold), transparent),
+      radial-gradient(1.5px 1.5px at 88% 55%, var(--gold), transparent),
+      radial-gradient(2px 2px at 93% 9%, var(--gold), transparent),
+      radial-gradient(1.5px 1.5px at 14% 79%, var(--gold), transparent),
+      radial-gradient(1.8px 1.8px at 41% 86%, var(--gold), transparent),
+      radial-gradient(1.5px 1.5px at 55% 50%, var(--gold), transparent),
+      radial-gradient(2px 2px at 69% 12%, var(--gold), transparent),
+      radial-gradient(1.5px 1.5px at 81% 71%, var(--gold), transparent),
+      radial-gradient(1.8px 1.8px at 3% 52%, var(--gold), transparent),
+      radial-gradient(1.5px 1.5px at 26% 92%, var(--gold), transparent);
+    animation: pulseC 6s ease-in-out infinite;
+  }
+  @keyframes pulseC {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* Layer D — scattered white-hot bright stars */
+  .starscape .layer-hot {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(2.5px 2.5px at 18% 44%, #fff, transparent),
+      radial-gradient(3px 3px at 55% 30%, #fff, transparent),
+      radial-gradient(2.5px 2.5px at 78% 62%, #fff, transparent),
+      radial-gradient(3px 3px at 40% 74%, #fff, transparent),
+      radial-gradient(2px 2px at 90% 38%, #fff, transparent),
+      radial-gradient(2.5px 2.5px at 6% 68%, #fff, transparent),
+      radial-gradient(2px 2px at 64% 8%, #fff, transparent),
+      radial-gradient(3px 3px at 32% 6%, #fff, transparent),
+      radial-gradient(2.5px 2.5px at 85% 19%, #fff, transparent);
+    animation: pulseD 10s ease-in-out infinite;
+  }
+  @keyframes pulseD {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  /* Layer E — golden star with subtle glow */
+  .starscape .layer-glow {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(12px 12px at 25% 35%, rgba(212,168,83,0.12), transparent),
+      radial-gradient(10px 10px at 68% 58%, rgba(212,168,83,0.10), transparent),
+      radial-gradient(14px 14px at 82% 15%, rgba(196,159,239,0.08), transparent),
+      radial-gradient(8px 8px at 42% 72%, rgba(196,159,239,0.08), transparent),
+      radial-gradient(12px 12px at 12% 82%, rgba(212,168,83,0.10), transparent),
+      radial-gradient(10px 10px at 58% 10%, rgba(212,168,83,0.08), transparent),
+      radial-gradient(14px 14px at 73% 85%, rgba(196,159,239,0.07), transparent);
+    animation: nebulaGlow 20s ease-in-out infinite;
+  }
+  @keyframes nebulaGlow {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.03); }
+  }
+
+  /* Layer F — stellar events: distant nebular glows and starbursts */
+  .layer-far {
+    position: absolute; inset: 0;
+    background:
+      /* Large distant nebular glows */
+      radial-gradient(ellipse 400px 300px at 12% 22%, rgba(120,50,160,0.03) 0%, transparent 100%),
+      radial-gradient(ellipse 350px 250px at 65% 48%, rgba(50,70,130,0.04) 0%, transparent 100%),
+      radial-gradient(ellipse 380px 280px at 48% 78%, rgba(80,40,120,0.03) 0%, transparent 100%),
+      /* Subtle starburst points */
+      radial-gradient(4px 4px at 18% 35%, rgba(255,255,255,0.06), transparent),
+      radial-gradient(3px 3px at 72% 62%, rgba(255,255,255,0.05), transparent),
+      radial-gradient(5px 5px at 40% 82%, rgba(255,255,255,0.04), transparent),
+      radial-gradient(3px 3px at 85% 18%, rgba(255,255,255,0.05), transparent),
+      radial-gradient(4px 4px at 55% 8%, rgba(255,255,255,0.04), transparent);
+    animation: nebularPulse 60s ease-in-out infinite;
+  }
+  @keyframes nebularPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  @keyframes nebularPulse2 {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  /* ——— Main container ——— */
+  .container {
+    position: relative; z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ——— HERO ——— */
+  .hero {
+    text-align: center;
+    padding: 80px 0 60px;
+    position: relative;
+  }
+
+  .hero-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .hero-emblem {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid var(--border-hover);
+    box-shadow: 0 0 70px rgba(212,168,83,0.22);
+    margin-bottom: 22px;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    margin-bottom: 12px;
+    text-shadow: 0 0 40px rgba(212,168,83,0.3);
+  }
+
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--purple-light);
+    font-style: italic;
+    letter-spacing: 0.06em;
+    margin-bottom: 24px;
+  }
+
+  .hero .tagline {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    margin: 48px auto;
+  }
+
+  /* ——— SECTIONS ——— */
+  section {
+    margin-bottom: 48px;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--gold);
+    margin-bottom: 24px;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  /* ——— CARDS ——— */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 30px rgba(212,168,83,0.06);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) {
+    .card-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ——— SETTING CHECKLIST ——— */
+  .checklist {
+    list-style: none;
+    padding: 0;
+    display: block;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    padding: 5px 0;
+    gap: 4px;
+  }
+  .checklist li::before {
+    content: '';
+    display: none;
+  }
+  .checklist li.sub {
+    font-size: 0.92rem;
+    color: var(--text-dim);
+  }
+  .checklist li.sub::before { content: '◇'; }
+
+  /* ——— MUSIC PLAYLISTS ——— */
+  .playlist-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+    margin-bottom: 12px;
+  }
+  .playlist-card:hover {
+    border-color: var(--gold);
+    background: rgba(212,168,83,0.04);
+    transform: translateX(4px);
+  }
+  .playlist-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--purple-dark);
+    border-radius: 10px;
+  }
+  .playlist-info { flex: 1; }
+  .playlist-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .playlist-desc {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .playlist-arrow {
+    color: var(--gold-dim);
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+  }
+  .playlist-card:hover .playlist-arrow {
+    transform: translateX(4px);
+    color: var(--gold);
+  }
+
+  /* ——— VIDEOS ——— */
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) {
+    .video-grid { grid-template-columns: 1fr; }
+  }
+  .video-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .video-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 20px rgba(212,168,83,0.05);
+  }
+  .video-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--purple-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .video-thumb:hover {
+    background: rgba(61,40,98,0.6);
+  }
+  .play-icon {
+    font-size: 36px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .video-thumb:hover .play-icon { opacity: 1; }
+  .video-body {
+    padding: 16px 20px;
+  }
+  .video-body h4 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .video-body .video-meta {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+  .video-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+  .video-link:hover .video-card {
+    border-color: var(--gold-dim);
+  }
+
+  /* ——— SAFETY ——— */
+  .safety-callout {
+    border-left: 3px solid var(--gold-dim);
+    padding: 16px 24px;
+    background: rgba(212,168,83,0.04);
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 16px;
+  }
+  .safety-callout p {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .safety-callout strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ——— INTERGRATION ——— */
+  .integration-steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+  }
+  .integration-steps li {
+    counter-increment: step;
+    padding: 14px 0 14px 52px;
+    position: relative;
+    border-left: 1px solid var(--border);
+    margin-left: 24px;
+  }
+  .integration-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: -14px;
+    top: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--purple-dark);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .integration-steps li h4 {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .integration-steps li p {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ——— QR SECTION ——— */
+  .qr-section {
+    text-align: center;
+    padding: 60px 0;
+  }
+  .qr-placeholder {
+    display: inline-block;
+    padding: 32px;
+    background: white;
+    border-radius: 16px;
+    margin-top: 24px;
+    position: relative;
+  }
+  .qr-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid var(--gold-dim);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+  .qr-placeholder img {
+    display: block;
+    width: 200px;
+    height: 200px;
+  }
+  .qr-note {
+    margin-top: 16px;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+  .qr-hint {
+    margin-top: 32px;
+    padding: 20px 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: inline-block;
+    text-align: left;
+  }
+  .qr-hint p {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 4px;
+  }
+  .qr-hint p:last-child { margin-bottom: 0; }
+  .qr-hint strong {
+    color: var(--gold-dim);
+  }
+
+  /* ——— FOOTER ——— */
+  .footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .footer p {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* ——— WHIMSICAL DIVIDERS ——— */
+  .rabbit-hole {
+    text-align: center;
+    padding: 24px 0;
+    color: var(--gold-dim);
+    font-size: 1.2rem;
+    opacity: 0.5;
+  }
+
+  /* ——— RESPONSIVE ——— */
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2rem; }
+    .hero { padding: 60px 0 40px; }
+    .card { padding: 20px; }
+    .qr-placeholder img { width: 160px; height: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Starscape background -->
+<div class="starscape">
+<div class="layer-dense"></div>
+<div class="layer-medium"></div>
+<div class="layer-bright"></div>
+<div class="layer-hot"></div>
+<div class="layer-glow"></div>
+
+<!-- Botanical elements: vines and branches on the sides -->
+<div class="botanical">
+  <img src="images/photo-1441974231531-c6227db76b6e.jpg" class="vine-left" alt="">
+  <img src="images/photo-1441974231531-c6227db76b6e.jpg" class="vine-right" alt="" style="transform: scaleX(-1);">
+</div>
+
+<!-- Shooting stars — 5 pre-positioned for natural variety -->
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+
+<div class="layer-far"></div>
+</div>
+
+<div class="container">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <div class="hero">
+    <img class="hero-emblem" src="images/white-rabbit-hero.png" alt="The White Rabbit emblem">
+    <h1>The Gatekeeper's Guide</h1>
+    <p class="subtitle">Your psychedelic concierge — follow the white rabbit</p>
+    <p class="tagline">
+      Every kit holds a world. This page is your guide to navigating it safely, beautifully, and with purpose.
+      Breathe. Look around. You've arrived exactly where you needed to be.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════ WHAT'S INSIDE ═══════════ -->
+  <section>
+    <div class="section-label">What You Hold</div>
+    <div class="card">
+      <h3>The Contents of Your Kit</h3>
+      <p style="color: var(--text-dim); margin-bottom: 14px;">
+        You've been given a small bag — and through it, access to a deeply curated experience.
+        Below, you'll find everything you need to prepare the right mindset, the right setting,
+        and the right music to meet whatever comes.
+      </p>
+      <div class="card-grid">
+        <div>
+          <h3 style="font-size: 0.95rem; color: var(--purple-light); margin-bottom: 8px;">🎭 The White Rabbit</h3>
+          <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.6;">
+            Symbol of the descent — following curiosity into the unknown.
+            A reminder that wonder lives just past fear.
+          </p>
+        </div>
+        <div>
+          <h3 style="font-size: 0.95rem; color: var(--gold); margin-bottom: 8px;">🎩 The Top Hat</h3>
+          <p style="font-size: 0.88rem; color: var(--text-dim); line-height: 1.6;">
+            Your invitation to think differently.
+            A nudge toward play, absurdity, and seeing what others miss.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SET & SETTING ═══════════ -->
+  <section>
+    <div class="section-label">Step One — Before You Begin</div>
+    <h2>Set &amp; Setting</h2>
+
+    <div class="safety-callout">
+      <p>
+        Golden rule: Set (mindset) and setting (environment) are 80% of a good experience.
+        Get these right, and the substance follows its nature. Get them wrong, and even a small dose becomes difficult.
+      </p>
+    </div>
+
+    <h3 style="margin-top: 24px; color: var(--purple-light);">Setting — Your Physical Space</h3>
+    <div class="card">
+      <ul class="checklist">
+        <li><strong>Private, secure</strong>— no unexpected visitors or obligations for 6–8 hours</li>
+        <li>Comfortable seating or bedding (floor cushions, blankets, pillows)</li>
+        <li><strong>Soft, warm lighting</strong>— dim lamps, fairy lights, candles (battery-operated if indoors)</li>
+        <li><strong>Temperature-controlled</strong>— have blankets and water nearby</li>
+        <li>Phone on silent (but accessible for emergencies)</li>
+        <li>Charged phone, emergency contact noted, exit plan identified</li>
+        <li><strong>Remove hazards</strong>— sharp objects, firearms, balconies, pools</li>
+        <li>Have tissues, water, a trash bag, and light snacks (fruit)</li>
+      </ul>
+    </div>
+
+    <h3 style="margin-top: 24px; color: var(--gold);">Set— Your Inner Readiness</h3>
+    <div class="card">
+      <ul class="checklist">
+        <li>Begin when you feel emotionally stable, not during acute crisis or grief</li>
+        <li><strong>Set a clear intention</strong>— even a vague sense of "I want to learn something" works</li>
+        <li>Fast 2–3 hours before (light meals OK); avoid alcohol before and during</li>
+        <li class="sub">Begin with a 10-minute meditation, breathwork, or quiet sitting</li>
+        <li><strong>Wear comfortable, soft clothing</strong>— you'll be present in your body</li>
+        <li class="sub">Write your intention on a piece of paper and place it where you can see it</li>
+        <li><strong>Arrange enough time</strong>— the full arc of 6–8 hours, not 2</li>
+        <li class="sub">No driving; no operating machinery; no responsibilities after</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="rabbit-hole">~ o O ~</div>
+
+  <!-- ═══════════ SAFETY ═══════════ -->
+  <section>
+    <div class="section-label">Important — Read Before You Dive</div>
+    <h2>Safety &amp; Harm Reduction</h2>
+
+    <div class="card">
+      <div class="safety-callout" style="margin-bottom: 16px;">
+        <p>
+          Trust but verify. Natural does not mean harmless for every person, every dose, or every context.
+          The resources linked on this page come from leading researchers and harm-reduction organizations.
+          Treat them as your ground rules, not suggestions.
+        </p>
+      </div>
+      <ul class="checklist">
+        <li><strong>Test your substances</strong>— reagent test kits (e.g., Marquis, Mecke, Mandelin) can help identify what you actually have. Look into testing services.</li>
+        <li><strong>Start low, go slow</strong>— especially with any natural substance. Concentrations and purity vary wildly.</li>
+        <li><strong>Never trip alone</strong>— if you can, have a sober sitter present. If solo, tell someone your plan and check-in time.</li>
+        <li><strong>Know contraindications</strong>— MAOIs (NACs like ayahuasca) + SSRIs can be dangerous. Check interactions before combining.</li>
+        <li><strong>Have a safety plan</strong>— know what to do if things get difficult. Anxiety peaks and passes. You will be okay.</li>
+        <li><strong>Integration matters</strong>— the hours and days after are when the mind processes what it encountered. Don't rush into routine.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════ MUSIC ═══════════ -->
+  <section>
+    <div class="section-label">Step Two — Soundtrack Your Journey</div>
+    <h2>Curated Psychedelic Music</h2>
+    <p style="color: var(--text-dim); margin-bottom: 24px;">
+      Music is the most requested comfort during a psychedelic experience. Start your playlist before you begin —
+      pausing mid-journey to search breaks the spell.
+    </p>
+
+    <!-- ★ YOUR WHITE RABBIT PLAYLIST ★ -->
+    <p style="font-size: 0.82rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase;
+              font-family: 'Space Mono', monospace; margin-bottom: 12px;">★ Your White Rabbit Playlist ★</p>
+
+    <a class="playlist-card" href="https://music.amazon.com/user-playlists/9149595b-7265-4b59-9c68-60639adc50a4" target="_blank" rel="noopener">
+      <div class="playlist-icon">🐇</div>
+      <div class="playlist-info">
+        <div class="playlist-name">White Rabbit</div>
+        <div class="playlist-desc">79 songs · 8 hr 26 min · Curated specifically for the Gatekeeper's Guide — a journey of emotional, atmospheric electronic music designed for healing, integration, and inner exploration.</div>
+      </div>
+      <span class="playlist-arrow">→</span>
+    </a>
+
+    <!-- Reference playlists — for exploration and discovery -->
+    <p style="font-size: 0.82rem; color: var(--gold-dim); letter-spacing: 0.15em; text-transform: uppercase;
+              font-family: 'Space Mono', monospace; margin: 28px 0 12px;">Reference Playlists — For Exploration</p>
+
+    <a class="playlist-card" href="https://open.spotify.com/playlist/6Ba2MVMQpSzcyHV6VA5Ttq" target="_blank" rel="noopener">
+      <div class="playlist-icon">🌀</div>
+      <div class="playlist-info">
+        <div class="playlist-name">Ambient Psychedelia</div>
+        <div class="playlist-desc">216 songs · 10h · No beats, no vocals. Tape loops, psychedelic drones, shimmering cinematic soundscapes</div>
+      </div>
+      <span class="playlist-arrow">→</span>
+    </a>
+
+    <a class="playlist-card" href="https://open.spotify.com/playlist/3Whl1cYCTuZ4S8KGccFgxS" target="_blank" rel="noopener">
+      <div class="playlist-icon">🦋</div>
+      <div class="playlist-info">
+        <div class="playlist-name">Psychedelic (Brette Fitzgibbon)</div>
+        <div class="playlist-desc">16 tracks · Boards of Canada, St. Vincent, The Beatles, The Doors — tight &amp; intentional</div>
+      </div>
+      <span class="playlist-arrow">→</span>
+    </a>
+
+    <a class="playlist-card" href="https://open.spotify.com/playlist/0K7iL8FB7uJQhOAIEjzwbW" target="_blank" rel="noopener">
+      <div class="playlist-icon">🌌</div>
+      <div class="playlist-info">
+        <div class="playlist-name">sphedelia. (24hr+)</div>
+        <div class="playlist-desc">3,900+ songs · Deep psychedelic cut from 1960s to neo-psychedelia</div>
+      </div>
+      <span class="playlist-arrow">→</span>
+    </a>
+
+    <!-- Additional platforms -->
+    <p style="font-size: 0.82rem; color: var(--gold-dim); letter-spacing: 0.15em; text-transform: uppercase;
+              font-family: 'Space Mono', monospace; margin: 28px 0 12px;">SoundCloud · Mixcloud · Bandcamp</p>
+
+    <div class="card">
+      <p style="color: var(--text-dim); font-size: 0.9rem; line-height: 1.6;">
+        Search <strong style="color: var(--gold);">"psychedelic ambient", <strong style="color: var(--gold);">"psychill",
+        or <strong style="color: var(--gold);">"downtempo psychedelic" on SoundCloud, Mixcloud, and Bandcamp for atmospheric
+        and instrumental tracks — ethno-electronic, dreamy soundscapes, and emotional electronic music.
+        Search <strong style="color: var(--gold);">"psychedelic" on Amazon Music, Spotify, or Apple Music for official playlists.
+        Try artists like <strong style="color: var(--gold);">Bonobo, <strong style="color: var(--gold);">Four Tet,
+        <strong style="color: var(--gold);">Tycho, <strong style="color: var(--gold);">Boards of Canada,
+        <strong style="color: var(--gold);">Jon Hopkins, <strong style="color: var(--gold);">Amon Tobin,
+        <strong style="color: var(--gold);">Floating Points, and <strong style="color: var(--gold);">Deadmau5 — Strobe.
+      </p>
+    </div>
+  </section>
+
+  <div class="rabbit-hole">~ o O ~</div>
+
+  <!-- ═══════════ EDUCATION ═══════════ -->
+  <section>
+    <div class="section-label">Step Three — Knowledge is Anchor</div>
+    <h2>Education &amp; YouTube</h2>
+    <p style="color: var(--text-dim); margin-bottom: 24px;">
+      Watch these before your journey, or keep the tab open for reference.
+      They cover mindset, science, and what to expect — so you're never caught off guard.
+    </p>
+
+    <div class="video-grid">
+      <a class="video-link" href="https://www.youtube.com/watch?v=KuhmZSFvhL0" target="_blank" rel="noopener">
+        <div class="video-card">
+          <div class="video-thumb" style="background: linear-gradient(135deg, #1a1a2e, #3d2862);">
+            <span class="play-icon">▶</span>
+          </div>
+          <div class="video-body">
+            <h4>Michael Pollan — Talks at Google</h4>
+            <div class="video-meta">45 min · The science and stories behind psychedelics</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="video-link" href="https://www.youtube.com/watch?v=5xZGKIkzCv0" target="_blank" rel="noopener">
+        <div class="video-card">
+          <div class="video-thumb" style="background: linear-gradient(135deg, #0f1923, #1a3a4a);">
+            <span class="play-icon">▶</span>
+          </div>
+          <div class="video-body">
+            <h4>Michael Pollan — How to Change Your Mind</h4>
+            <div class="video-meta">48 min · With psychiatrist Damiaan Denys (JAI)</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="video-link" href="https://www.youtube.com/watch?v=WmrxZO4wOrQ" target="_blank" rel="noopener">
+        <div class="video-card">
+          <div class="video-thumb" style="background: linear-gradient(135deg, #1a0a2e, #2a1a4e);">
+            <span class="play-icon">▶</span>
+          </div>
+          <div class="video-body">
+            <h4>Michael Pollan — London Real (2023)</h4>
+            <div class="video-meta">46 min · Psychedelics, consciousness, and the modern renaissance</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="video-link" href="https://www.youtube.com/watch?v=dPIfpkhSmts" target="_blank" rel="noopener">
+        <div class="video-card">
+          <div class="video-thumb" style="background: linear-gradient(135deg, #0a1a2e, #1a2a4e);">
+            <span class="play-icon">▶</span>
+          </div>
+          <div class="video-body">
+            <h4>Michael Pollan — Talks at Commonweal</h4>
+            <div class="video-meta">86 min · Deep-dive conversation with TNS host Michael Lerner</div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <h3 style="color: var(--gold); font-size: 0.95rem; margin-bottom: 8px;">Recommended Follow-Up Searches</h3>
+      <ul class="checklist" style="margin-bottom: 0;">
+        <li style="font-size: 0.88rem; color: var(--text-dim);">
+          <strong style="color: var(--gold);">MAPS — "How to set up a psychedelic session" on YouTube
+        </li>
+        <li style="font-size: 0.88rem; color: var(--text-dim);">
+          <strong style="color: var(--gold);">Harm Reduction — "Trip sitting for beginners", "managing a difficult trip"
+        </li>
+        <li style="font-size: 0.88rem; color: var(--text-dim);">
+          <strong style="color: var(--gold);">Peter Attica — Psychedelics podcast with Rick Doblin, Dennis McKenna, Paul Stamets
+        </li>
+        <li style="font-size: 0.88rem; color: var(--text-dim);">
+          <strong style="color: var(--gold);">Erowid — erowid.org (information vault; search for any specific substance for detailed reports)
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════ JOURNEY FLOW ═══════════ -->
+  <section>
+    <div class="section-label">The Arc of Your Journey</div>
+    <h2>Integration — What Comes After</h2>
+    <p style="color: var(--text-dim); margin-bottom: 24px;">
+      The experience doesn't end when the music stops. Integration is where meaning crystallizes.
+    </p>
+
+    <ul class="integration-steps">
+      <li><h4 style="color: var(--purple-light);">Hours After— Gentle Processing</h4>
+        <p>Rest, hydrate, journal if inspiration strikes. No big decisions. Let the tide wash what it wants.</p>
+      </li>
+      <li><h4 style="color: var(--gold);">Day Two— Reflection</h4>
+        <p>Write down everything you remember. Images, emotions, phrases, fragments. Nothing needs to make sense yet.</p>
+      </li>
+      <li><h4 style="color: var(--purple-light);">Week One— Deep Processing</h4>
+        <p>Revisit your journal. Look for repeating themes, symbols, or emotions. Note any shifts in perspective or behavior.</p>
+      </li>
+      <li><h4 style="color: var(--gold);">Ongoing— Carry It Forward</h4>
+        <p>What insight, however small, can you weave into daily life? A boundary? A new practice? A conversation you've been avoiding?</p>
+      </li>
+    </ul>
+  </section>
+
+  <div class="rabbit-hole">↓ ↓ ↓</div>
+
+  <!-- ═══════════ QR CODE ═══════════ -->
+  <section class="qr-section" id="qr">
+    <div class="section-label" style="justify-content: center;">
+      <span>Step Zero — Scan This</span>
+    </div>
+    <h2 style="text-align: center;">Your Guide Lives Here</h2>
+    <p style="color: var(--text-dim); text-align: center; max-width: 480px; margin: 0 auto 12px;">
+      This page is live and responsive on every phone. Print this QR code, attach it to the baggie,
+      and hand someone a world.
+    </p>
+
+    <div class="qr-placeholder">
+      <img
+        id="qr-img"
+        src="images/qr.png"
+        alt="QR Code — scan to open The Gatekeeper's Guide"
+        width="400" height="400"
+      >
+    </div>
+
+    <p class="qr-note">
+      Current QR URL: <code style="color: var(--purple-light);">https://dadbearpig.github.io/white-rabbit/</code>
+    </p>
+
+    <div class="qr-hint">
+      <p>How to use this page with your kits:</p>
+      <p>1. Host this HTML file on a free service (GitHub Pages, Netlify, Surge.sh).</p>
+      <p>2. Replace the QR image URL with your actual deployed page URL.</p>
+      <p>3. Print QR codes at 400×400px — they scale to any size for printing.</p>
+      <p>4. Attach to each baggie with a small sticker or tape.</p>
+      <p>5. As you learn more from your Psychedelic Concierge course, return and edit this page.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ HOW TO UPDATE THIS PAGE ═══════════ -->
+  <div class="divider"></div>
+
+  <section>
+    <div class="section-label">For the Gatekeeper (You)</div>
+    <h2>How to Deploy &amp; Update</h2>
+    <div class="card">
+      <ul class="checklist">
+        <li><strong style="color: var(--gold);">File location:<br>
+          This file lives at <code style="color: var(--text-dim); font-size: 0.82rem;">Documents/psychedelic-concierge/</code>
+        </li>
+        <li>
+          <strong style="color: var(--gold);">Free hosting (recommended):
+          Push to a GitHub repo → enable GitHub Pages → your QR URL becomes
+          <code style="color: var(--text-dim); font-size: 0.82rem;">https://yourusername.github.io/psychedelic-concierge/</code>
+        </li>
+        <li><strong><strong style="color: var(--gold);">Alt— Netlify: Drag-and-drop the folder at
+          <strong style="color: var(--text);">app.netlify.com/drop</strong> — instant live URL.
+        </li>
+        <li>
+          <strong style="color: var(--gold);">Update the QR: Once live, replace the
+          <code style="color: var(--text-dim); font-size: 0.82rem;">src=</code> in the
+          <code style="color: var(--text-dim); font-size: 0.82rem;">&lt;img id="qr-img"&gt;</code> tag
+          with your real URL, URL-encoded. Example:
+          <br>
+          <code style="color: var(--text-dim); font-size: 0.78rem; display: inline-block; margin-top: 4px;">
+            https://api.qrserver.com/v1/create-qr-code/?size=400x400&amp;color=2a1a4e&amp;bgcolor=ffffff&amp;margin=12&amp;format=png&amp;data=YOUR_ACTUAL_URL_HERE
+          </code>
+        </li>
+        <li>
+          <strong style="color: var(--gold);">As your course progresses: Edit this file to add substance-specific guides,
+          dosing charts, personal notes, or any other content. The page structure supports any additions.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <div class="footer">
+    <p>FOLLOW THE RABBIT</p>
+  </div>
+
+</div>
+
+<!-- QR Code generator script — auto-generates QR with the correct URL once deployed -->
+<script>
+  // Uncomment and set the correct URL once your page is live:
+  // const LIVE_URL = "https://yourusername.github.io/psychedelic-concierge/";
+  // document.getElementById('qr-img').src =
+  //   "https://api.qrserver.com/v1/create-qr-code/?size=400x400&color=2a1a4e&bgcolor=ffffff&margin=12&format=png&data="
+  //   + encodeURIComponent(LIVE_URL);
+</script>
+
+</body>
+</html>

@@ -1062,52 +1062,10 @@
       Current QR URL: <code style="color: var(--purple-light);">https://dadbearpig.github.io/white-rabbit/</code>
     </p>
 
-    <div class="qr-hint">
-      <p>How to use this page with your kits:</p>
-      <p>1. Host this HTML file on a free service (GitHub Pages, Netlify, Surge.sh).</p>
-      <p>2. Replace the QR image URL with your actual deployed page URL.</p>
-      <p>3. Print QR codes at 400×400px — they scale to any size for printing.</p>
-      <p>4. Attach to each baggie with a small sticker or tape.</p>
-      <p>5. As you learn more from your Psychedelic Concierge course, return and edit this page.</p>
-    </div>
+    
   </section>
 
-  <!-- ═══════════ HOW TO UPDATE THIS PAGE ═══════════ -->
-  <div class="divider"></div>
-
-  <section>
-    <div class="section-label">For the Gatekeeper (You)</div>
-    <h2>How to Deploy &amp; Update</h2>
-    <div class="card">
-      <ul class="checklist">
-        <li><strong style="color: var(--gold);">File location:<br>
-          This file lives at <code style="color: var(--text-dim); font-size: 1rem;">Documents/psychedelic-concierge/</code>
-        </li>
-        <li>
-          <strong style="color: var(--gold);">Free hosting (recommended):
-          Push to a GitHub repo → enable GitHub Pages → your QR URL becomes
-          <code style="color: var(--text-dim); font-size: 1rem;">https://yourusername.github.io/psychedelic-concierge/</code>
-        </li>
-        <li><strong><strong style="color: var(--gold);">Alt— Netlify: Drag-and-drop the folder at
-          <strong style="color: var(--text);">app.netlify.com/drop</strong> — instant live URL.
-        </li>
-        <li>
-          <strong style="color: var(--gold);">Update the QR: Once live, replace the
-          <code style="color: var(--text-dim); font-size: 1rem;">src=</code> in the
-          <code style="color: var(--text-dim); font-size: 1rem;">&lt;img id="qr-img"&gt;</code> tag
-          with your real URL, URL-encoded. Example:
-          <br>
-          <code style="color: var(--text-dim); font-size: 0.95rem; display: inline-block; margin-top: 4px;">
-            https://api.qrserver.com/v1/create-qr-code/?size=400x400&amp;color=2a1a4e&amp;bgcolor=ffffff&amp;margin=12&amp;format=png&amp;data=YOUR_ACTUAL_URL_HERE
-          </code>
-        </li>
-        <li>
-          <strong style="color: var(--gold);">As your course progresses: Edit this file to add substance-specific guides,
-          dosing charts, personal notes, or any other content. The page structure supports any additions.
-        </li>
-      </ul>
-    </div>
-  </section>
+  
 
   <!-- ═══════════ FOOTER ═══════════ -->
   <div class="footer">
@@ -1116,14 +1074,7 @@
 
 </div>
 
-<!-- QR Code generator script — auto-generates QR with the correct URL once deployed -->
-<script>
-  // Uncomment and set the correct URL once your page is live:
-  // const LIVE_URL = "https://yourusername.github.io/psychedelic-concierge/";
-  // document.getElementById('qr-img').src =
-  //   "https://api.qrserver.com/v1/create-qr-code/?size=400x400&color=2a1a4e&bgcolor=ffffff&margin=12&format=png&data="
-  //   + encodeURIComponent(LIVE_URL);
-</script>
+
 
 </body>
 </html>
